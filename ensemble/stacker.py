@@ -1,100 +1,63 @@
 """
-ensemble/stacker.py — Multi-model Out-Of-Fold (OOF) Stacking with a LogisticRegression meta-learner.
+ensemble/stacker.py — Second-level (meta) learner on out-of-fold base-model outputs.
+
+Meta features per row:
+  * log-probabilities of every probabilistic base model (16 columns each)
+  * ordinal-regression score r and r^2.  With one weight per class, a multinomial logistic
+    regression on (r, r^2) produces per-class quadratics a_k + b_k r + c_k r^2, i.e. a
+    Gaussian likelihood around the predicted continuous age, which redistributes mass between
+    neighbouring brackets — exactly where >80% of the errors are.
+  * the bracket expectation E[k] and spread of each classifier (ordinal summary statistics).
+
+Meta OOF predictions are produced with an inner CV over the (already out-of-fold) features, so
+the reported score is not optimistic.
 """
-from typing import List, Tuple, Dict, Any, Type
+from typing import Dict, List, Optional, Tuple
 import numpy as np
-import pandas as pd
-from sklearn.model_selection import StratifiedKFold
 from sklearn.linear_model import LogisticRegression
-from models.base import BaseModelWrapper
+from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 from config import cfg
 
+EPS = 1e-6
 
-class OutOfFoldStacker:
-    """
-    K-Fold Cross-Validation Stacking:
-    1. Splits training data into K folds.
-    2. Trains each base model on (K-1) folds and generates out-of-fold probability predictions.
-    3. Concurrently averages test fold predictions across all folds.
-    4. Fits a regularized meta-learner (LogisticRegression) on stacked OOF probabilities.
-    """
 
-    def __init__(
-        self,
-        base_model_factories: List[Tuple[str, Type[BaseModelWrapper], Dict[str, Any]]],
-        n_splits: int = 5,
-        meta_c: float = 1.0,
-        random_state: int = 2026,
-    ):
-        self.factories = base_model_factories
-        self.n_splits = n_splits
-        self.meta_c = meta_c
-        self.random_state = random_state
-        self.meta_learner = LogisticRegression(
-            C=self.meta_c,
-            max_iter=1000,
-            random_state=self.random_state,
-        )
-        self.n_classes = 16
+def build_meta_features(prob_outputs: Dict[str, np.ndarray],
+                        reg_outputs: Optional[Dict[str, np.ndarray]] = None) -> np.ndarray:
+    k = np.arange(cfg.N_CLASSES)
+    blocks: List[np.ndarray] = []
+    for name in sorted(prob_outputs):
+        P = np.clip(prob_outputs[name], EPS, 1.0)
+        P = P / P.sum(axis=1, keepdims=True)
+        mu = P @ k
+        sd = np.sqrt(np.maximum(P @ (k ** 2) - mu ** 2, 0))
+        blocks += [np.log(P), mu[:, None], sd[:, None]]
+    for name in sorted(reg_outputs or {}):
+        r = np.asarray(reg_outputs[name]).reshape(-1)
+        blocks += [r[:, None], (r ** 2)[:, None] / cfg.N_CLASSES]
+    return np.hstack(blocks)
 
-    def fit_predict(
-        self,
-        X_train: pd.DataFrame,
-        y_train: pd.Series,
-        X_test: pd.DataFrame,
-    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """
-        Executes full stacking cycle.
-        
-        Returns:
-            oof_meta_preds: Out-of-fold discrete predictions on training set.
-            test_meta_preds: Discrete test set predictions.
-            test_meta_probas: Probability distribution for test set.
-        """
-        kf = StratifiedKFold(n_splits=self.n_splits, shuffle=True, random_state=self.random_state)
-        n_train = len(X_train)
-        n_test = len(X_test)
-        n_models = len(self.factories)
 
-        # Feature matrix for meta-learner: N x (n_models * 16)
-        oof_features = np.zeros((n_train, n_models * self.n_classes), dtype=float)
-        test_features = np.zeros((n_test, n_models * self.n_classes), dtype=float)
+class LogisticStacker:
+    def __init__(self, C: float = 0.05, n_splits: int = cfg.N_SPLITS, seed: int = cfg.RANDOM_SEED):
+        self.C, self.n_splits, self.seed = C, n_splits, seed
+        self.model = None
 
-        print(f"[Stacker] Starting {self.n_splits}-fold CV stacking across {n_models} base models...")
+    def _new(self):
+        return make_pipeline(StandardScaler(), LogisticRegression(C=self.C, max_iter=2000))
 
-        for m_idx, (name, model_cls, model_kwargs) in enumerate(self.factories):
-            print(f"  -> Generating OOF probabilities for base model: {name}")
-            start_col = m_idx * self.n_classes
-            end_col = (m_idx + 1) * self.n_classes
+    def oof_predict_proba(self, M: np.ndarray, y: np.ndarray) -> np.ndarray:
+        """Inner-CV meta predictions for the training rows (honest evaluation)."""
+        out = np.zeros((len(y), cfg.N_CLASSES))
+        skf = StratifiedKFold(self.n_splits, shuffle=True, random_state=self.seed + 1)
+        for tr, va in skf.split(M, y):
+            out[va] = self._new().fit(M[tr], y[tr]).predict_proba(M[va])
+        return out
 
-            for fold, (tr_idx, val_idx) in enumerate(kf.split(X_train, y_train)):
-                X_tr, y_tr = X_train.iloc[tr_idx], y_train.iloc[tr_idx]
-                X_val, y_val = X_train.iloc[val_idx], y_train.iloc[val_idx]
+    def fit(self, M: np.ndarray, y: np.ndarray):
+        self.model = self._new().fit(M, y)
+        return self
 
-                # Fresh instance for each fold
-                model = model_cls(**(model_kwargs or {}))
-                model.fit(X_tr, y_tr, eval_set=(X_val, y_val))
-
-                # Store out-of-fold validation probas
-                val_proba = model.predict_proba(X_val)
-                oof_features[val_idx, start_col:end_col] = val_proba
-
-                # Accumulate test set predictions (divided by n_splits)
-                test_proba = model.predict_proba(X_test)
-                test_features[:, start_col:end_col] += test_proba / self.n_splits
-
-        # Fit meta-learner
-        print("[Stacker] Fitting LogisticRegression meta-learner on stacked OOF probabilities...")
-        self.meta_learner.fit(oof_features, y_train)
-
-        oof_meta_preds = self.meta_learner.predict(oof_features)
-        test_meta_preds = self.meta_learner.predict(test_features)
-        test_meta_probas = self.meta_learner.predict_proba(test_features)
-
-        # TODO (Growth Area):
-        # 1. Try passing original top features alongside probabilities:
-        #    augmented_meta_train = np.hstack([oof_features, X_train[top_10_features]])
-        # 2. Try an ElasticNet or small neural net as the meta-learner.
-
-        return oof_meta_preds, test_meta_preds, test_meta_probas
-
+    def predict_proba(self, M: np.ndarray) -> np.ndarray:
+        return self.model.predict_proba(M)
