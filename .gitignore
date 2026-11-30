@@ -236,3 +236,6 @@ catboost_info/
 kaggle_tabpfn/upload/
 kaggle_tabpfn/outputs/*.npy
 submissions/history/
+
+# Out-of-fold probabilities from analysis/interpretable.py (regenerated)
+analysis_outputs/interpretable*/oof_proba.npy

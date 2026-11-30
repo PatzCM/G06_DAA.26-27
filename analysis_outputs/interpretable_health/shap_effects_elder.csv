@@ -1,0 +1,94 @@
+feature,label,value,n,mean_shap_years
+PE1,Esforço físico no trabalho,(sem resposta),35,0.1
+PE1,Esforço físico no trabalho,Em movimento ou em tarefas que exigem um esforço físico moderado,1853,-0.94
+PE1,Esforço físico no trabalho,Em trabalhos pesados ou fisicamente exigentes,241,-3.87
+PE1,Esforço físico no trabalho,Não executa nenhuma das tarefas indicadas,530,1.0
+PE1,Esforço físico no trabalho,Sentada ou em pé em atividades que envolvem um esforço físico ligeiro,3426,0.71
+PE9_MIN,PE9 tempo por dia (min) (?),"(-0.001, 120.0]",1779,-1.18
+PE9_MIN,PE9 tempo por dia (min) (?),"(120.0, 180.0]",825,-0.52
+PE9_MIN,PE9 tempo por dia (min) (?),"(180.0, 300.0]",1336,0.45
+PE9_MIN,PE9 tempo por dia (min) (?),"(300.0, 480.0]",1109,0.8
+PE9_MIN,PE9 tempo por dia (min) (?),"(480.0, 1440.0]",997,0.87
+PE9_MIN,PE9 tempo por dia (min) (?),(sem resposta),39,-0.69
+UN2B,UN2B necessidade de cuidados (?),(sem resposta),43,0.55
+UN2B,UN2B necessidade de cuidados (?),Não houve necessidade,2804,0.85
+UN2B,UN2B necessidade de cuidados (?),Precisou e não satisfez essa necessidade,1160,-1.42
+UN2B,UN2B necessidade de cuidados (?),Precisou e satisfez essa necessidade,2078,-0.35
+PL6,Dificuldade em andar,Alguma dificuldade,784,1.15
+PL6,Dificuldade em andar,Muita dificuldade,628,1.37
+PL6,Dificuldade em andar,Nenhuma dificuldade,4415,-0.5
+PL6,Dificuldade em andar,Não consegue de todo,251,1.43
+PL9_tot,PL9_tot,Alguma dificuldade,1083,0.83
+PL9_tot,PL9_tot,Muita dificuldade,590,1.2
+PL9_tot,PL9_tot,Nenhuma dificuldade,4051,-0.5
+PL9_tot,PL9_tot,Não consegue de todo,350,1.33
+DH6,DH6,(sem resposta),26,0.07
+DH6,DH6,1 a 3 vezes por semana,535,-0.96
+DH6,DH6,4 a 6 vezes por semana,194,-0.9
+DH6,DH6,Menos de uma vez por semana,1298,-0.74
+DH6,DH6,Nunca,3680,0.54
+DH6,DH6,Uma vez ou mais por dia,352,-0.95
+PL7,PL7 dificuldade funcional (?),Alguma dificuldade,960,0.92
+PL7,PL7 dificuldade funcional (?),Muita dificuldade,641,1.0
+PL7,PL7 dificuldade funcional (?),Nenhuma dificuldade,4230,-0.48
+PL7,PL7 dificuldade funcional (?),Não consegue de todo,246,1.45
+IN9,IN9,Alguma dificuldade,666,1.23
+IN9,IN9,Muita dificuldade,463,1.48
+IN9,IN9,Nenhuma dificuldade,4791,-0.41
+IN9,IN9,Não consegue de todo,160,1.56
+PL5,PL5 dificuldade funcional (?),(sem resposta),30,0.43
+PL5,PL5 dificuldade funcional (?),Alguma dificuldade,1436,0.59
+PL5,PL5 dificuldade funcional (?),Muita dificuldade,627,0.85
+PL5,PL5 dificuldade funcional (?),Nenhuma dificuldade,3901,-0.42
+PL5,PL5 dificuldade funcional (?),Não consegue de todo,84,1.85
+BMI,IMC,"(14.608, 23.495]",1170,0.53
+BMI,IMC,"(23.495, 25.606]",1169,0.38
+BMI,IMC,"(25.606, 27.682]",1193,0.3
+BMI,IMC,"(27.682, 30.422]",1146,-0.17
+BMI,IMC,"(30.422, 53.972]",1164,-1.12
+BMI,IMC,(sem resposta),243,0.66
+MD1,MD1,Não,1027,-1.37
+MD1,MD1,Sim,5050,0.33
+WEIGHT,Peso,"(31.999, 60.0]",1275,0.78
+WEIGHT,Peso,"(60.0, 68.0]",1204,0.23
+WEIGHT,Peso,"(68.0, 74.0]",1106,0.11
+WEIGHT,Peso,"(74.0, 82.0]",1215,-0.12
+WEIGHT,Peso,"(82.0, 141.0]",1122,-1.23
+WEIGHT,Peso,(sem resposta),163,0.59
+AM1,AM1,(sem resposta),24,-0.19
+AM1,AM1,6 a menos de 12 meses,885,-0.59
+AM1,AM1,Há 12 meses ou mais,3560,0.31
+AM1,AM1,Há menos de 6 meses,1461,-0.49
+AM1,AM1,Nunca,155,0.77
+AL1,Frequência de consumo de álcool,(sem resposta),28,0.12
+AL1,Frequência de consumo de álcool,1 a 2 dias por semana,481,-0.74
+AL1,Frequência de consumo de álcool,2 a 3 dias por mês,272,-0.72
+AL1,Frequência de consumo de álcool,3 a 4 dias por semana,207,-0.72
+AL1,Frequência de consumo de álcool,5 a 6 dias por semana,164,-0.14
+AL1,Frequência de consumo de álcool,Menos de uma vez por mês,575,-0.57
+AL1,Frequência de consumo de álcool,"Nunca consumiu, ou só ocasionalmente para provar",1918,0.31
+AL1,Frequência de consumo de álcool,"Não consumiu nos últimos 12 meses, por ter deixado de consumir álcool",646,0.32
+AL1,Frequência de consumo de álcool,Todos os dias ou quase todos os dias,1561,0.27
+AL1,Frequência de consumo de álcool,Uma vez por mês,233,-0.7
+CD1M,CD1M,(sem resposta),34,1.38
+CD1M,CD1M,Não,5161,-0.24
+CD1M,CD1M,Sim,890,1.26
+IN43,Hábito tabágico,Fuma diariamente,517,-1.62
+IN43,Hábito tabágico,Fuma ocasionalmente,59,-1.47
+IN43,Hábito tabágico,"Já fumou, mas atualmente não fuma",1458,-0.03
+IN43,Hábito tabágico,Não fuma,4041,0.22
+CHRONIC_COUNT,Nº de doenças crónicas,"(-0.001, 1.0]",1522,-0.03
+CHRONIC_COUNT,Nº de doenças crónicas,"(1.0, 3.0]",1633,0.02
+CHRONIC_COUNT,Nº de doenças crónicas,"(3.0, 4.0]",775,0.01
+CHRONIC_COUNT,Nº de doenças crónicas,"(4.0, 6.0]",1319,0.01
+CHRONIC_COUNT,Nº de doenças crónicas,"(6.0, 13.0]",836,0.05
+HS1,Saúde autoavaliada,Bom,1328,-0.37
+HS1,Saúde autoavaliada,Mau,1125,0.22
+HS1,Saúde autoavaliada,Muito bom,194,-0.37
+HS1,Saúde autoavaliada,Muito mau,351,0.1
+HS1,Saúde autoavaliada,Razoável,3079,0.13
+DH1,Consumo de fruta,1 a 3 vezes por semana,486,-0.11
+DH1,Consumo de fruta,4 a 6 vezes por semana,724,0.03
+DH1,Consumo de fruta,Menos de uma vez por semana,214,-0.43
+DH1,Consumo de fruta,Nunca,165,0.03
+DH1,Consumo de fruta,Uma vez ou mais por dia,4480,0.03

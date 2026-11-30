@@ -1,0 +1,10 @@
+{
+  "features": 104,
+  "health_only": true,
+  "oof_macro_f1_argmax": 0.2772446510792595,
+  "oof_macro_f1_expected_f1": 0.2772446510792595,
+  "within_1_bracket": 0.6655719759168035,
+  "mae_years": 6.115924248530717,
+  "young_macro_f1": 0.15157368169688823,
+  "elder_macro_f1": 0.1256709693823712
+}

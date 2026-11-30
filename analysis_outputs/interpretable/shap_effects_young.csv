@@ -1,0 +1,124 @@
+feature,label,value,n,mean_shap_years
+MARSTALEGAL,Estado civil,(sem resposta),26,2.48
+MARSTALEGAL,Estado civil,Casado,2011,2.73
+MARSTALEGAL,Estado civil,Divorciado,528,3.61
+MARSTALEGAL,Estado civil,Solteiro,2249,-4.15
+MARSTALEGAL,Estado civil,Viúvo,63,3.56
+MAINSTAT,Situação profissional,"Aluno, estudante, ou em estágio curricular",524,-6.92
+MAINSTAT,Situação profissional,Desempregado,506,1.02
+MAINSTAT,Situação profissional,Incapacitado permanente para o trabalho,82,1.69
+MAINSTAT,Situação profissional,Ocupa-se de tarefas domésticas,139,2.31
+MAINSTAT,Situação profissional,Outra situação de inatividade,24,1.05
+MAINSTAT,Situação profissional,"Reformado, com reforma antecipada ou cessou a atividade",31,2.25
+MAINSTAT,Situação profissional,Tem um emprego ou trabalho (inc. trabalhador familiar não remunerado e em estágio profissional),3552,1.04
+PARTNERS,Vive em casal,(sem resposta),21,-1.18
+PARTNERS,Vive em casal,Com relação de conjugalidade legal ou de facto,2432,1.06
+PARTNERS,Vive em casal,Não aplicável,781,0.72
+PARTNERS,Vive em casal,Sem relação de conjugalidade,1643,-1.77
+HATLEVEL,Escolaridade,Bacharelato ou licenciatura 1º ciclo,349,-1.16
+HATLEVEL,Escolaridade,Básico 1º e 2º ciclo,1034,1.87
+HATLEVEL,Escolaridade,Básico 3º ciclo,1119,-0.95
+HATLEVEL,Escolaridade,C.T.Superior Profissional,36,-1.06
+HATLEVEL,Escolaridade,Doutoramento,31,0.76
+HATLEVEL,Escolaridade,Licenciatura pré-bolonha ou mestrado 2º ciclo,786,0.94
+HATLEVEL,Escolaridade,Nenhum nível completado,67,2.0
+HATLEVEL,Escolaridade,Pós secundário,94,-0.93
+HATLEVEL,Escolaridade,Secundário,1361,-1.0
+HHNBPERS_0_13_COD_NUM,Nº crianças 0-13 no agregado,0.0,3144,0.84
+HHNBPERS_0_13_COD_NUM,Nº crianças 0-13 no agregado,1.0,1130,-0.99
+HHNBPERS_0_13_COD_NUM,Nº crianças 0-13 no agregado,2.0,523,-2.05
+HHNBPERS_0_13_COD_NUM,Nº crianças 0-13 no agregado,3.0,80,-2.4
+JOBSTAT_COD,Tipo de contrato,Não aplicável,1325,-0.9
+JOBSTAT_COD,Tipo de contrato,Trabalhador por conta de outrem com contrato sem termo,2513,0.66
+JOBSTAT_COD,Tipo de contrato,Trabalhador por conta de outrem com trabalho temporário ou a termo,576,-1.18
+JOBSTAT_COD,Tipo de contrato,Trabalhador por conta própria,459,0.89
+HS1,Saúde autoavaliada,Bom,2384,-0.33
+HS1,Saúde autoavaliada,Mau,168,1.21
+HS1,Saúde autoavaliada,Muito bom,951,-0.73
+HS1,Saúde autoavaliada,Muito mau,45,0.99
+HS1,Saúde autoavaliada,Razoável,1317,0.99
+HHTYPE,Tipo de agregado,Agregado unipessoal,781,0.84
+HHTYPE,Tipo de agregado,Casal com pelo menos um filho < 25 anos,2154,-0.56
+HHTYPE,Tipo de agregado,Casal com todos os filhos >= 25 anos,262,0.87
+HHTYPE,Tipo de agregado,Casal sem filhos,560,0.04
+HHTYPE,Tipo de agregado,Outro tipo de agregado,402,-0.12
+HHTYPE,Tipo de agregado,Pai ou mãe com pelo menos um filho < 25 anos,540,-0.06
+HHTYPE,Tipo de agregado,Pai ou mãe com todos os filhos >= 25 anos,178,1.58
+DH6,DH6,(sem resposta),60,0.47
+DH6,DH6,1 a 3 vezes por semana,899,-0.62
+DH6,DH6,4 a 6 vezes por semana,451,-0.72
+DH6,DH6,Menos de uma vez por semana,1438,0.34
+DH6,DH6,Nunca,1458,0.52
+DH6,DH6,Uma vez ou mais por dia,571,-0.64
+CD2,CD2,Bom,2227,-0.35
+CD2,CD2,Mau,334,0.99
+CD2,CD2,Muito bom,727,-0.61
+CD2,CD2,Muito mau,101,0.98
+CD2,CD2,Razoável,1472,0.56
+BMI,IMC,"(15.224, 21.63]",944,-0.78
+BMI,IMC,"(21.63, 23.807]",943,-0.27
+BMI,IMC,"(23.807, 25.911]",946,0.29
+BMI,IMC,"(25.911, 28.934]",941,0.39
+BMI,IMC,"(28.934, 53.26]",943,0.4
+BMI,IMC,(sem resposta),160,-0.16
+PL1,PL1 usa óculos/lentes (?),Não,2536,-0.4
+PL1,PL1 usa óculos/lentes (?),Sim,2331,0.43
+LOCNACE_COD,Setor de atividade,(sem resposta),129,-0.26
+LOCNACE_COD,Setor de atividade,Administração Pública e Defesa; Segurança Social Obrigatória,264,1.11
+LOCNACE_COD,Setor de atividade,"Agricultura, produção animal, caça, floresta e pesca",126,0.78
+LOCNACE_COD,Setor de atividade,"Alojamento, restauração e similares",342,-0.25
+LOCNACE_COD,Setor de atividade,"Atividades artísticas, Outras atividades de serviços, domésticas, organismos internacionais",187,-0.2
+LOCNACE_COD,Setor de atividade,Atividades de informação e de comunicação,61,-0.34
+LOCNACE_COD,Setor de atividade,Atividades de saúde humana e apoio social,353,-0.11
+LOCNACE_COD,Setor de atividade,Atividades financeiras e de seguros,72,0.28
+LOCNACE_COD,Setor de atividade,"Atividades imobiliárias, de consultoria, científicas, administrativas e serviços de apoio",324,-0.24
+LOCNACE_COD,Setor de atividade,Comércio por grosso e a retalho; reparação de veículos automóveis e motociclos,487,-0.3
+LOCNACE_COD,Setor de atividade,Construção,252,0.37
+LOCNACE_COD,Setor de atividade,Educação,335,1.38
+LOCNACE_COD,Setor de atividade,"Indústria extrativa, transformadora, produção eletricidade, gás, distribuição água",477,-0.19
+LOCNACE_COD,Setor de atividade,Não aplicável,1325,-0.32
+LOCNACE_COD,Setor de atividade,Transportes e armazenagem,143,0.2
+REGION,Região,Alentejo,673,0.36
+REGION,Região,Algarve,584,0.15
+REGION,Região,Centro (PT),904,0.24
+REGION,Região,Lisboa,529,-0.15
+REGION,Região,Norte,707,-0.2
+REGION,Região,Região Autónoma da Madeira,682,0.34
+REGION,Região,Região Autónoma dos Açores,798,-0.7
+SS1,SS1,(sem resposta),111,0.19
+SS1,SS1,1 ou 2,1783,0.36
+SS1,SS1,3 a 5,1958,-0.25
+SS1,SS1,6 ou mais,899,-0.25
+SS1,SS1,Nenhuma,126,0.42
+IN43,Hábito tabágico,(sem resposta),31,0.04
+IN43,Hábito tabágico,Fuma diariamente,1015,0.06
+IN43,Hábito tabágico,Fuma ocasionalmente,177,0.01
+IN43,Hábito tabágico,"Já fumou, mas atualmente não fuma",905,0.08
+IN43,Hábito tabágico,Não fuma,2749,-0.05
+AL1,Frequência de consumo de álcool,(sem resposta),71,0.19
+AL1,Frequência de consumo de álcool,1 a 2 dias por semana,806,0.02
+AL1,Frequência de consumo de álcool,2 a 3 dias por mês,539,0.0
+AL1,Frequência de consumo de álcool,3 a 4 dias por semana,284,0.23
+AL1,Frequência de consumo de álcool,5 a 6 dias por semana,133,0.52
+AL1,Frequência de consumo de álcool,Menos de uma vez por mês,670,-0.36
+AL1,Frequência de consumo de álcool,"Nunca consumiu, ou só ocasionalmente para provar",1154,-0.16
+AL1,Frequência de consumo de álcool,"Não consumiu nos últimos 12 meses, por ter deixado de consumir álcool",243,0.12
+AL1,Frequência de consumo de álcool,Todos os dias ou quase todos os dias,516,0.62
+AL1,Frequência de consumo de álcool,Uma vez por mês,461,-0.15
+CHRONIC_COUNT,Nº de doenças crónicas,"(-0.001, 1.0]",3213,-0.18
+CHRONIC_COUNT,Nº de doenças crónicas,"(1.0, 3.0]",1104,0.23
+CHRONIC_COUNT,Nº de doenças crónicas,"(3.0, 10.0]",560,0.51
+PE1,Esforço físico no trabalho,(sem resposta),59,-0.03
+PE1,Esforço físico no trabalho,Em movimento ou em tarefas que exigem um esforço físico moderado,1913,-0.03
+PE1,Esforço físico no trabalho,Em trabalhos pesados ou fisicamente exigentes,504,-0.2
+PE1,Esforço físico no trabalho,Não executa nenhuma das tarefas indicadas,168,0.06
+PE1,Esforço físico no trabalho,Sentada ou em pé em atividades que envolvem um esforço físico ligeiro,2233,0.07
+DH1,Consumo de fruta,(sem resposta),44,0.07
+DH1,Consumo de fruta,1 a 3 vezes por semana,741,-0.2
+DH1,Consumo de fruta,4 a 6 vezes por semana,794,-0.03
+DH1,Consumo de fruta,Menos de uma vez por semana,313,-0.17
+DH1,Consumo de fruta,Nunca,122,-0.19
+DH1,Consumo de fruta,Uma vez ou mais por dia,2863,0.09
+PL6,Dificuldade em andar,Alguma dificuldade,91,0.0
+PL6,Dificuldade em andar,Muita dificuldade,39,0.0
+PL6,Dificuldade em andar,Nenhuma dificuldade,4721,0.0
