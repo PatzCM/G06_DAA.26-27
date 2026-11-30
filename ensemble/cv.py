@@ -60,6 +60,15 @@ class FoldCache:
             self.folds.append(FoldData(tr, va, Z_tr, Z_va, Z_te))
             if verbose:
                 print(f"[FoldCache] fold {k+1}/{n_splits} features={Z_tr.shape[1]} ({time.time()-t:.0f}s)")
+        # Full-data matrices: test predictions come from models refitted on all training rows
+        # (learning curve: 80% -> 100% of the data is worth ~+0.005 Macro F1).  OOF scores are
+        # unaffected — validation rows are still only ever predicted by fold models.
+        self.full: Optional[FoldData] = None
+        if X_test is not None and cfg.REFIT_FULL:
+            Z_all, (Z_te,) = build_fold_matrices(FeaturePipeline(), encoder_factory(), self.X, self.y, [X_test])
+            self.full = FoldData(np.arange(len(self.y)), np.array([], int), Z_all, None, Z_te)
+            if verbose:
+                print(f"[FoldCache] full-data matrices features={Z_all.shape[1]} ({time.time()-t:.0f}s)")
 
 
 def run_oof(cache: FoldCache, model_factory: Callable, name: str = "model",
@@ -73,8 +82,12 @@ def run_oof(cache: FoldCache, model_factory: Callable, name: str = "model",
         model = model_factory()
         model.fit(fold.X_tr, cache.y.iloc[fold.tr_idx])
         oof[fold.va_idx] = _as_2d(model.predict_proba(fold.X_va))
-        if test is not None:
+        if test is not None and cache.full is None:
             test += _as_2d(model.predict_proba(fold.X_te)) / len(cache.folds)
+    if test is not None and cache.full is not None:
+        model = model_factory()
+        model.fit(cache.full.X_tr, cache.y)
+        test = _as_2d(model.predict_proba(cache.full.X_te))
     if verbose:
         print(f"[OOF] {name}: done in {time.time()-t:.0f}s")
     return oof, test

@@ -230,3 +230,9 @@ artifacts/
 # Never track any markdown files except README.md
 *.md
 !README.md
+
+# Experiment outputs / large binaries (regenerable or downloaded from Kaggle)
+catboost_info/
+kaggle_tabpfn/upload/
+kaggle_tabpfn/outputs/*.npy
+submissions/history/

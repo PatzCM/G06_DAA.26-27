@@ -4,7 +4,7 @@ pipeline/model_zoo.py — Declarative registry of base models used by the ensemb
 Every entry is a zero-argument factory, so a *fresh* model is created inside every CV fold.
 """
 from typing import Callable, Dict, NamedTuple
-from models.ordinal_model import CumulativeOrdinalLGB, CumulativeOrdinalXGB
+from models.ordinal_model import CumulativeOrdinalLGB, CumulativeOrdinalXGB, CumulativeOrdinalLinear
 from models.hierarchical import GatedHierarchicalModel
 from models.lightgbm_model import LightGBMModel, LightGBMOrdinalRegressor
 from models.xgboost_model import XGBoostModel
@@ -14,6 +14,7 @@ class ModelSpec(NamedTuple):
     factory: Callable
     kind: str            # "proba" (16-class probabilities) or "reg" (continuous bracket score)
     in_ensemble: bool    # averaged into the final probability ensemble?
+    weight: float = 1.0  # relative weight in the probability average
 
 
 SLOW = dict(num_boost_round=400, learning_rate=0.025)   # tuned: +0.3-0.4 pts vs lr 0.05 / 200
@@ -35,6 +36,8 @@ MODEL_ZOO: Dict[str, ModelSpec] = {
                                                                           n_classes=n_classes, **SLOW)), "proba", True),
     "ord_hier_xgb": ModelSpec(_hier(lambda n_classes: CumulativeOrdinalXGB(num_boost_round=200, n_classes=n_classes)),
                               "proba", True),
+    # linear cumulative-logit view: weight 1.5 vs six GBDT members at 1.0 -> 20% share of the blend
+    "ord_linear": ModelSpec(lambda: CumulativeOrdinalLinear(C=0.01), "proba", True, 1.5),
     # --- continuous ordinal regression: candidate Gaussian prior for the decision layer -------
     "reg_lgb": ModelSpec(lambda: LightGBMOrdinalRegressor(num_boost_round=700), "reg", False),
     # --- softmax baselines (diagnostics only; they *hurt* the ordinal ensemble) ---------------
@@ -46,7 +49,8 @@ MODEL_ZOO: Dict[str, ModelSpec] = {
 
 PROFILES = {
     # default competition profile (~12-15 min on 2 CPU cores)
-    "full": ["ord_flat_s1", "ord_flat_s2", "ord_flat_l7", "ord_hier_s1", "ord_hier_s2", "ord_hier_xgb", "reg_lgb"],
+    "full": ["ord_flat_s1", "ord_flat_s2", "ord_flat_l7", "ord_hier_s1", "ord_hier_s2", "ord_hier_xgb",
+             "ord_linear", "reg_lgb"],
     # quick smoke test (~3 min)
     "fast": ["ord_hier_xgb", "reg_lgb"],
     # everything incl. softmax diagnostics

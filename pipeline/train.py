@@ -66,12 +66,14 @@ def run(profile: str = "full", models: Optional[List[str]] = None, reuse: bool =
     members = [n for n in names if MODEL_ZOO[n].kind == "proba" and MODEL_ZOO[n].in_ensemble]
     if not members:
         members = [n for n in names if MODEL_ZOO[n].kind == "proba"]
-    P_oof = np.mean([oof[n] for n in members], axis=0)
-    P_test = np.mean([test[n] for n in members], axis=0)
+    w = np.array([MODEL_ZOO[n].weight for n in members], dtype=float)
+    w /= w.sum()
+    P_oof = np.tensordot(w, np.stack([oof[n] for n in members]), axes=1)
+    P_test = np.tensordot(w, np.stack([test[n] for n in members]), axes=1)
     regs = [n for n in names if MODEL_ZOO[n].kind == "reg"]
     r_oof = np.mean([oof[n][:, 0] for n in regs], axis=0) if regs else None
     r_test = np.mean([test[n][:, 0] for n in regs], axis=0) if regs else None
-    print(f"    members: {members}")
+    print(f"    members: {dict(zip(members, np.round(w, 3)))}")
     print(f"    ensemble argmax OOF Macro F1 = {fast_macro_f1(y_np, P_oof.argmax(1)):.4f}")
 
     print(">>> 5. Macro-F1 decision layer (rules validated on honest OOF predictions)")

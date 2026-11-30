@@ -28,6 +28,8 @@ class ProjectConfig:
     RANDOM_SEED: int = 2026
     N_SPLITS: int = 5
     TEST_SIZE: float = 0.2
+    # Test predictions from one model refitted on 100% of train (True) or the 5-fold average (False)
+    REFIT_FULL: bool = os.environ.get("REFIT_FULL", "1") == "1"
 
     # Compute: the container is CPU-quota limited, oversubscribing threads is very slow.
     N_JOBS: int = int(os.environ.get("N_JOBS", "2"))
