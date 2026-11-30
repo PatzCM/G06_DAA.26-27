@@ -1,0 +1,92 @@
+feature,label,value,n,mean_shap_years
+BMI,IMC,"(15.224, 21.63]",944,-3.18
+BMI,IMC,"(21.63, 23.807]",943,-0.62
+BMI,IMC,"(23.807, 25.911]",946,1.13
+BMI,IMC,"(25.911, 28.934]",941,1.5
+BMI,IMC,"(28.934, 53.26]",943,1.36
+BMI,IMC,(sem resposta),160,-0.56
+SK5,SK5,(sem resposta),39,0.01
+SK5,SK5,"Diariamente, 1 hora ou mais por dia",231,-2.48
+SK5,SK5,"Diariamente, menos de 1 hora por dia",211,-0.71
+SK5,SK5,Menos de uma vez por semana,655,-1.04
+SK5,SK5,Nunca ou quase nunca,3214,0.8
+SK5,SK5,Pelo menos uma vez por semana (mas não diariamente),527,-2.29
+CD2,CD2,Bom,2227,-0.37
+CD2,CD2,Mau,334,1.7
+CD2,CD2,Muito bom,727,-2.38
+CD2,CD2,Muito mau,101,1.7
+CD2,CD2,Razoável,1472,1.21
+DH6,DH6,(sem resposta),60,0.71
+DH6,DH6,1 a 3 vezes por semana,899,-1.23
+DH6,DH6,4 a 6 vezes por semana,451,-1.33
+DH6,DH6,Menos de uma vez por semana,1438,0.49
+DH6,DH6,Nunca,1458,1.16
+DH6,DH6,Uma vez ou mais por dia,571,-1.17
+HS1,Saúde autoavaliada,Bom,2384,-0.4
+HS1,Saúde autoavaliada,Mau,168,2.32
+HS1,Saúde autoavaliada,Muito bom,951,-1.48
+HS1,Saúde autoavaliada,Muito mau,45,1.48
+HS1,Saúde autoavaliada,Razoável,1317,1.48
+SS2,SS2,(sem resposta),108,1.1
+SS2,SS2,Alguma preocupação e interesse,1487,0.77
+SS2,SS2,Muita preocupação e interesse,2758,-0.65
+SS2,SS2,Nenhuma preocupação e interesse,38,1.02
+SS2,SS2,Não consegue avaliar,405,1.01
+SS2,SS2,Pouca preocupação e interesse,81,1.0
+IN68,IN68,(sem resposta),58,0.49
+IN68,IN68,1 a 3 vezes por semana,1285,0.9
+IN68,IN68,4 a 6 vezes por semana,1739,-0.1
+IN68,IN68,Menos de uma vez por semana,353,1.22
+IN68,IN68,Nunca,120,-0.38
+IN68,IN68,Uma vez ou mais por dia,1322,-1.05
+AL1,Frequência de consumo de álcool,(sem resposta),71,0.64
+AL1,Frequência de consumo de álcool,1 a 2 dias por semana,806,0.13
+AL1,Frequência de consumo de álcool,2 a 3 dias por mês,539,0.06
+AL1,Frequência de consumo de álcool,3 a 4 dias por semana,284,0.88
+AL1,Frequência de consumo de álcool,5 a 6 dias por semana,133,1.33
+AL1,Frequência de consumo de álcool,Menos de uma vez por mês,670,-1.1
+AL1,Frequência de consumo de álcool,"Nunca consumiu, ou só ocasionalmente para provar",1154,-0.55
+AL1,Frequência de consumo de álcool,"Não consumiu nos últimos 12 meses, por ter deixado de consumir álcool",243,0.39
+AL1,Frequência de consumo de álcool,Todos os dias ou quase todos os dias,516,1.45
+AL1,Frequência de consumo de álcool,Uma vez por mês,461,-0.18
+DH1,Consumo de fruta,(sem resposta),44,0.15
+DH1,Consumo de fruta,1 a 3 vezes por semana,741,-1.11
+DH1,Consumo de fruta,4 a 6 vezes por semana,794,0.18
+DH1,Consumo de fruta,Menos de uma vez por semana,313,-1.07
+DH1,Consumo de fruta,Nunca,122,-1.16
+DH1,Consumo de fruta,Uma vez ou mais por dia,2863,0.42
+PL2,PL2 dificuldade em ver (?),Alguma dificuldade,710,1.61
+PL2,PL2 dificuldade em ver (?),Muita dificuldade,92,1.45
+PL2,PL2 dificuldade em ver (?),Nenhuma dificuldade,4052,-0.33
+CD1E,Hipertensão,(sem resposta),48,-0.02
+CD1E,Hipertensão,Não,4221,-0.32
+CD1E,Hipertensão,Sim,608,2.11
+CHRONIC_COUNT,Nº de doenças crónicas,"(-0.001, 1.0]",3213,-0.41
+CHRONIC_COUNT,Nº de doenças crónicas,"(1.0, 3.0]",1104,0.54
+CHRONIC_COUNT,Nº de doenças crónicas,"(3.0, 10.0]",560,1.07
+PL1,PL1 usa óculos/lentes (?),Não,2536,-0.48
+PL1,PL1 usa óculos/lentes (?),Sim,2331,0.53
+SS1,SS1,(sem resposta),111,0.49
+SS1,SS1,1 ou 2,1783,0.59
+SS1,SS1,3 a 5,1958,-0.42
+SS1,SS1,6 ou mais,899,-0.4
+SS1,SS1,Nenhuma,126,0.68
+HEIGHT,Altura,"(137.999, 160.0]",1267,0.55
+HEIGHT,Altura,"(160.0, 165.0]",923,0.39
+HEIGHT,Altura,"(165.0, 170.0]",885,0.11
+HEIGHT,Altura,"(170.0, 175.0]",777,-0.46
+HEIGHT,Altura,"(175.0, 205.0]",943,-0.79
+HEIGHT,Altura,(sem resposta),82,-0.5
+IN43,Hábito tabágico,(sem resposta),31,0.27
+IN43,Hábito tabágico,Fuma diariamente,1015,0.34
+IN43,Hábito tabágico,Fuma ocasionalmente,177,-0.08
+IN43,Hábito tabágico,"Já fumou, mas atualmente não fuma",905,0.52
+IN43,Hábito tabágico,Não fuma,2749,-0.29
+PE1,Esforço físico no trabalho,(sem resposta),59,0.06
+PE1,Esforço físico no trabalho,Em movimento ou em tarefas que exigem um esforço físico moderado,1913,0.34
+PE1,Esforço físico no trabalho,Em trabalhos pesados ou fisicamente exigentes,504,0.31
+PE1,Esforço físico no trabalho,Não executa nenhuma das tarefas indicadas,168,-0.73
+PE1,Esforço físico no trabalho,Sentada ou em pé em atividades que envolvem um esforço físico ligeiro,2233,-0.3
+PL6,Dificuldade em andar,Alguma dificuldade,91,0.0
+PL6,Dificuldade em andar,Muita dificuldade,39,0.0
+PL6,Dificuldade em andar,Nenhuma dificuldade,4721,0.0
